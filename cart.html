@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart - Prime Picks</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Your Cart</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+    </nav>
+  </header>
+
+  <section id="cart-items"></section>
+  <p id="total"></p>
+
+  <h3>Checkout</h3>
+  <form action="https://formsubmit.co/isaaclk99@gmail.com" method="POST">
+  <!-- Spam protection -->
+  <input type="hidden" name="_captcha" value="false">
+  <input type="hidden" name="_template" value="table">
+  
+  <!-- Customer Info -->
+  <input type="text" name="name" placeholder="Your Name" required><br>
+  <input type="text" name="phone" placeholder="Phone Number" required><br>
+  <input type="text" name="address" placeholder="Address" required><br>
+
+  <!-- Hidden order details -->
+  <input type="hidden" name="order" id="order-data">
+
+  <button type="submit">Place Order</button>
+</form>
+
+<script>
+  // 🛒 Cart မှာရှိတဲ့ order data ကို email ထဲထည့်ပို့မယ်
+  document.querySelector("form").addEventListener("submit", () => {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let orderText = cart.map(item => ${item.name} - $${item.price}).join(", ");
+    document.getElementById("order-data").value = orderText;
+  });
+</script>
+
+</body>
+</html>
